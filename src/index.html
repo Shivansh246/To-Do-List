@@ -21,6 +21,17 @@
         <section>
             <h2>Todos</h2>
             <div id="todos"></div>
+            <form id="todo-form">
+                <input type="text" id="title" name="title" placeholder="Title" required>
+                <input type="text" id ="desc" name="desc" placeholder="Description" required>
+                <input type="date" id="duedate" name="duedate">
+                <select id="priority" name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <button type="submit">Add Todo</button>
+            </form>
         </section>
     </main>
 

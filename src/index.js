@@ -10,7 +10,20 @@ const todo1 = createTodo(
     "high"
 );
 const dsa = createProject("Leetcode");
-dsa.todo.push(todo1);
+dsa.todos.push(todo1);
 const dbms = createProject("DBMS");
 projects.push(dsa,dbms);
-console.log(projects);
+renderProjects(projects);
+
+
+const todoForm = document.querySelector("#todo-form");
+todoForm.addEventListener("submit",(even) =>{
+    event.preventDefault();
+    const title=document.querySelector("#title");
+    const desc=document.querySelector("#desc");
+    const duedate=document.querySelector("#duedate");
+    const priority=document.querySelector("#priority");
+    
+    const todo=createTodo(title,desc,duedate,priority)
+    console.log(todo);
+})

@@ -1,7 +1,7 @@
 function createProject(name) {
     return{
         name:name,
-        todo:[],
+        todos:[],
     };
 }
 
