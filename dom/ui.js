@@ -27,25 +27,46 @@ function renderTodos(todos) {
         const status = document.createElement("p");
         status.textContent = `status: ${todo.completed?"completed":"not completed"}`;
 
+        const deletebtn = document.createElement("button");
+        deletebtn.textContent="Delete";
+        
+        deletebtn.addEventListener("click",()=>{
+            const index=todos.indexOf(todo);
+            todos.splice(index,1);
+            renderTodos(todos);
+        })
         todoElement.appendChild(checkbox);
         todoElement.appendChild(title);
         todoElement.appendChild(desc);
         todoElement.appendChild(duedate);
         todoElement.appendChild(priority);
         todoElement.appendChild(status);
+        todoElement.appendChild(deletebtn);
 
         todoContainer.appendChild(todoElement);
     })
 }
 
-function renderProjects(projects) {
+function renderProjects(projects,onProjectClick,onProjectDelete) {
     const projectContainer = document.querySelector("#projects");
     projectContainer.innerHTML="";
     projects.forEach( project =>{
         const projectElement = document.createElement("div");
         projectElement.textContent=project.name;
+
+        const deleteBtn=document.createElement("button");
+        deleteBtn.textContent="Delete";
+        deleteBtn.addEventListener("click",(event)=>{
+            event.stopPropagation();// after clicking on delete the click will not bubble up and 
+                                    // the project click listener will not listen to it.
+            const index=projects.indexOf(project);
+            projects.splice(index,1);
+            onProjectDelete(project);
+            renderProjects(projects,onProjectClick,onProjectDelete);
+        })
+        projectElement.appendChild(deleteBtn);
         projectElement.addEventListener("click",()=>{
-            renderTodos(project.todos);
+            onProjectClick(project);
         })
         projectContainer.appendChild(projectElement);
     });

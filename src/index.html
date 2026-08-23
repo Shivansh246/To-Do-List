@@ -16,22 +16,34 @@
         <aside>
             <h2>Projects</h2>
             <div id="projects"></div>
+            <button id="add-project-btn">Add Project</button>
+            <dialog id="project-dialog">
+                <form id="project-form">
+                    <input type="text" id="project-name" name="project-name" placeholder="Project Name" required>
+                    <button type="submit">Add Project</button>
+                    <buton type="button" id="cancel-project-btn">Cancel</buton>
+                </form>
+            </dialog>
         </aside>
 
         <section>
             <h2>Todos</h2>
             <div id="todos"></div>
-            <form id="todo-form">
-                <input type="text" id="title" name="title" placeholder="Title" required>
-                <input type="text" id ="desc" name="desc" placeholder="Description" required>
-                <input type="date" id="duedate" name="duedate">
-                <select id="priority" name="priority">
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                </select>
-                <button type="submit">Add Todo</button>
-            </form>
+            <button id="add-todo-btn">Add Todo</button>
+            <dialog id="todo-dialog">
+                <form id="todo-form">
+                    <input type="text" id="title" name="title" placeholder="Title" required>
+                    <input type="text" id ="desc" name="desc" placeholder="Description" required>
+                    <input type="date" id="duedate" name="duedate">
+                    <select id="priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button type="submit">Add Todo</button>
+                    <button type="button" id="cancel-btn">Cancel</button>
+                </form>
+            </dialog>
         </section>
     </main>
 
