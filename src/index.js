@@ -5,6 +5,7 @@ import { renderTodos, renderProjects } from "../dom/ui.js";
 const projects = [];
 let currentProject=null;
 let editingTodo=null;
+let editingProject = null;
 function resetTodoForm() {
     todoForm.reset();
     editingTodo = null;
@@ -38,8 +39,13 @@ cancelProjectBtn.addEventListener("click", () => {
 projectForm.addEventListener("submit",(event)=>{
     event.preventDefault();
     const projectName=document.querySelector("#project-name").value;
-    const project=createProject(projectName);
-    projects.push(project);
+    if(editingProject===null){
+        const project=createProject(projectName);
+        projects.push(project);
+    }else{
+        editingProject.name=projectName;
+        editingProject=null;
+    }
     renderProjects(projects,
         (project)=>{
         currentProject=project;
@@ -57,7 +63,12 @@ projectForm.addEventListener("submit",(event)=>{
                 document.querySelector("#todos");
                 document.querySelector("#todos").innerHTML = "";
             }
-    })
+        },
+        (project) => {
+            editingProject=project;
+            document.querySelector("#project-name").value = project.name;
+            projectDialog.showModal();
+        })
     projectDialog.close();
 })
 

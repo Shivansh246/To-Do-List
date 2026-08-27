@@ -55,7 +55,7 @@ function renderTodos(todos,onEdit) {
     })
 }
 
-function renderProjects(projects,onProjectClick,onProjectDelete) {
+function renderProjects(projects,onProjectClick,onProjectDelete,onProjectEdit) {
     const projectContainer = document.querySelector("#projects");
     projectContainer.innerHTML="";
     projects.forEach( project =>{
@@ -81,7 +81,16 @@ function renderProjects(projects,onProjectClick,onProjectDelete) {
 
             projectElement.classList.add("selected");
         });
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            onProjectEdit(project);
+        });
         projectContainer.appendChild(projectElement);
+        projectElement.appendChild(editButton);        
+
     });
 }
 
