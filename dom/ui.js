@@ -1,4 +1,4 @@
-function renderTodos(todos) {
+function renderTodos(todos,onEdit) {
     const todoContainer = document.querySelector("#todos");
     todoContainer.innerHTML="";
     todos.forEach(todo =>{
@@ -29,12 +29,19 @@ function renderTodos(todos) {
 
         const deletebtn = document.createElement("button");
         deletebtn.textContent="Delete";
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent="Edit"; 
         
         deletebtn.addEventListener("click",()=>{
             const index=todos.indexOf(todo);
             todos.splice(index,1);
             renderTodos(todos);
-        })
+        });
+        editBtn.addEventListener("click",()=>{
+            onEdit(todo);
+        });
+        
         todoElement.appendChild(checkbox);
         todoElement.appendChild(title);
         todoElement.appendChild(desc);
@@ -42,6 +49,7 @@ function renderTodos(todos) {
         todoElement.appendChild(priority);
         todoElement.appendChild(status);
         todoElement.appendChild(deletebtn);
+        todoElement.appendChild(editBtn);
 
         todoContainer.appendChild(todoElement);
     })
@@ -67,7 +75,12 @@ function renderProjects(projects,onProjectClick,onProjectDelete) {
         projectElement.appendChild(deleteBtn);
         projectElement.addEventListener("click",()=>{
             onProjectClick(project);
-        })
+             document.querySelectorAll("#projects div").forEach(element => {
+                element.classList.remove("selected");
+            });
+
+            projectElement.classList.add("selected");
+        });
         projectContainer.appendChild(projectElement);
     });
 }
