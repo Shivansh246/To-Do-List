@@ -1,8 +1,8 @@
-function createTodo(title,description,duedate,priority,) {
+function createTodo(title,description,dueDate,priority,) {
     return {
         title:title,
         description:description,
-        duedate:duedate,
+        dueDate:dueDate,
         priority:priority,
         completed:false,
     };

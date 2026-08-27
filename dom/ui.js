@@ -18,8 +18,8 @@ function renderTodos(todos,onEdit) {
         const desc = document.createElement("p");
         desc.textContent = todo.description;
 
-        const duedate = document.createElement("p");
-        duedate.textContent = `Due: ${todo.duedate}`;
+        const dueDate = document.createElement("p");
+        dueDate.textContent = `Due: ${todo.dueDate}`;
 
         const priority = document.createElement("p");
         priority.textContent=`Priority: ${todo.priority}`;
@@ -45,7 +45,7 @@ function renderTodos(todos,onEdit) {
         todoElement.appendChild(checkbox);
         todoElement.appendChild(title);
         todoElement.appendChild(desc);
-        todoElement.appendChild(duedate);
+        todoElement.appendChild(dueDate);
         todoElement.appendChild(priority);
         todoElement.appendChild(status);
         todoElement.appendChild(deletebtn);

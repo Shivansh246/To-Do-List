@@ -22,11 +22,10 @@
                 <form id="project-form">
                     <input type="text" id="project-name" name="project-name" placeholder="Project Name" required>
                     <button type="submit">Add Project</button>
-                    <buton type="button" id="cancel-project-btn">Cancel</buton>
+                    <button type="button" id="cancel-project-btn">Cancel</button>
                 </form>
             </dialog>
         </aside>
-
         <section>
             <h2>Todos</h2>
             <div id="todos"></div>
@@ -40,6 +39,10 @@
                         <option value="low">Low</option>
                         <option value="medium">Medium</option>
                         <option value="high">High</option>
+                    </select>
+                    <label for="todo-project">Project</label>
+                    <select id="todo-project" name="todo-project">
+                        <option value="">Select a project</option>
                     </select>
                     <button type="submit">Add Todo</button>
                     <button type="button" id="cancel-btn">Cancel</button>

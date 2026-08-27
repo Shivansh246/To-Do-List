@@ -11,12 +11,13 @@ function resetTodoForm() {
     editingTodo = null;
 }
 const todoDialog=document.querySelector("#todo-dialog");
-const addBtn = document.querySelector("#add-todo-btn");
+const addTodoBtn = document.querySelector("#add-todo-btn");
 const cancelBtn=document.querySelector("#cancel-btn");
 
-addBtn.addEventListener("click",()=>{
-    resetTodoForm();
+addTodoBtn.addEventListener("click",()=>{
     todoDialog.showModal(); 
+    populateProjectDropDown();
+    resetTodoForm();
 })
 cancelBtn.addEventListener("click",()=>{
     resetTodoForm();
@@ -52,7 +53,7 @@ projectForm.addEventListener("submit",(event)=>{
         renderTodos(project.todos,(todo)=>{
             document.querySelector("#title").value = todo.title;
             document.querySelector("#desc").value = todo.description;
-            document.querySelector("#duedate").value = todo.duedate;
+            document.querySelector("#dueDate").value = todo.dueDate;
             document.querySelector("#priority").value = todo.priority;
             editingTodo=todo;
             todoDialog.showModal();
@@ -75,26 +76,34 @@ projectForm.addEventListener("submit",(event)=>{
 const todoForm = document.querySelector("#todo-form");
 todoForm.addEventListener("submit",(event) =>{
     event.preventDefault();
-    
+    const projectName=document.querySelector("#todo-project").value;
+    const project = projects.find(project =>project.name===projectName);
     const title=document.querySelector("#title").value;
     const desc=document.querySelector("#desc").value;
-    const duedate=document.querySelector("#duedate").value;
+    const dueDate=document.querySelector("#dueDate").value;
     const priority=document.querySelector("#priority").value;
     if(editingTodo===null){
-        const todo=createTodo(title,desc,duedate,priority)
-        currentProject.todos.push(todo);
+        const todo=createTodo(title,desc,dueDate,priority)
+        project.todos.push(todo);
     }else{
+        const oldProject=currentProject;
+
         editingTodo.title = title;
         editingTodo.description = desc;
-        editingTodo.dueDate = duedate;
+        editingTodo.dueDate = dueDate;
         editingTodo.priority = priority;
 
+        if(oldProject!==project){
+            const index=oldProject.todos.indexOf(editingTodo);
+            oldProject.todos.splice(index,1);
+            project.todos.push(editingTodo);
+        }
         editingTodo = null;
     }
-    renderTodos(currentProject.todos,(todo)=>{
+    renderTodos(project.todos,(todo)=>{
             document.querySelector("#title").value = todo.title;
             document.querySelector("#desc").value = todo.description;
-            document.querySelector("#duedate").value = todo.duedate;
+            document.querySelector("#dueDate").value = todo.dueDate;
             document.querySelector("#priority").value = todo.priority;
             editingTodo=todo;
             todoDialog.showModal();
@@ -102,3 +111,14 @@ todoForm.addEventListener("submit",(event) =>{
         resetTodoForm();
     todoDialog.close();
 })
+
+function populateProjectDropDown(){
+    const projectSelect = document.querySelector("#todo-project");
+    projectSelect.innerHTML="";
+    projects.forEach(project =>{
+        const option = document.createElement("option");
+        option.value = project.name;
+        option.textContent=project.name;
+        projectSelect.appendChild(option);
+    })
+}
