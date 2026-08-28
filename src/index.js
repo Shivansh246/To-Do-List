@@ -307,7 +307,14 @@ projectForm.addEventListener("submit", event => {
 
     const projectName =
         document.querySelector("#project-name").value;
+    const duplicate = projects.some(project =>
+        project !== editingProject && project.name === projectName
+    );
 
+    if (duplicate) {
+        alert("A project with this name already exists.");
+        return;
+    }
 
     // CREATE PROJECT
     if (editingProject === null) {

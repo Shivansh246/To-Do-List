@@ -25,6 +25,7 @@ function renderTodos(todos, onEdit, onDelete, onToggle) {
 
         const priority = document.createElement("p");
         priority.textContent = `Priority: ${todo.priority}`;
+        priority.classList.add(`priority-${todo.priority}`);
 
         const status = document.createElement("p");
         status.textContent = `Status: ${
